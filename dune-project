@@ -5,20 +5,23 @@
 (generate_opam_files true)
 
 (source
- (github username/reponame))
+ (github louis-leblondolive/ocaml-utils))
 
 (authors "Louis LEBLOND-OLIVE <louis.leblond-olive@student-cs.fr>")
 
-(license LICENSE)
+(maintainers "Louis LEBLOND-OLIVE <louis.leblond-olive@student-cs.fr>")
 
-(documentation https://url/to/documentation)
+(license MIT)
 
 (package
  (name ocaml-utils)
- (synopsis "Utilitaries data structures for OCaml programming")
- (description "A longer description")
- (depends ocaml)
+ (synopsis "Utility data structures for OCaml")
+ (description
+  "Reusable data structures (union-find, heap, ...) with interfaces and tests.")
+ (depends
+  (ocaml
+   (>= 4.14))
+  (alcotest :with-test)
+  (ocamlformat :with-dev-setup))
  (tags
-  ("add topics" "to describe" your project)))
-
-; See the complete stanza docs at https://dune.readthedocs.io/en/stable/reference/dune-project/index.html
+  (data-structures algorithms)))
