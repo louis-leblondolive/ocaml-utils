@@ -1,0 +1,4 @@
+(executable
+ (public_name ocaml-utils)
+ (name main)
+ (libraries ocaml_utils))
