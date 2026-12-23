@@ -32,6 +32,9 @@ let find uf x =
 
 
 let try_union uf x1 x2 =
+  if x1 < 0 || x1 >= length uf
+    || x2 < 0 || x2 >= length uf then invalid_arg "Union_find.try_union" ;
+
   let r1 = find uf x1 and r2 = find uf x2 in
   if r1 = r2 then false
   else begin
@@ -45,19 +48,22 @@ let try_union uf x1 x2 =
 
 
 let union uf x1 x2 =
-  let _ = try_union uf x1 x2 in
-  ()
+  if x1 < 0 || x1 >= length uf
+    || x2 < 0 || x2 >= length uf then invalid_arg "Union_find.union" ;
+
+  ignore (try_union uf x1 x2)
 
 
 let same uf x1 x2 =
-  let r1 = find uf x1 in
-  let r2 = find uf x2 in
-  r1 = r2
+  if x1 < 0 || x1 >= length uf
+    || x2 < 0 || x2 >= length uf then invalid_arg "Union_find.same" ;
+
+ (find uf x1) = (find uf x2)
 
 
 let size uf x =
-  let r = find uf x in
-  - uf.parents.(r)
+  if x < 0 || x >= length uf then invalid_arg "Union_find.size" ;
+  - uf.parents.(find uf x)
 
 let count uf =
   uf.count
