@@ -1,3 +1,9 @@
 (test
  (name test_union_find)
+ (modules test_union_find)
+ (libraries ocaml_utils alcotest))
+
+(test
+ (name test_ring_buffer)
+ (modules test_ring_buffer)
  (libraries ocaml_utils alcotest))
