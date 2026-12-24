@@ -67,3 +67,52 @@ let size uf x =
 
 let count uf =
   uf.count
+
+
+
+
+module type S = sig
+
+  type key
+  type 'b t
+
+  val create : ?size:int -> unit -> 'b t
+  val length : 'b t -> int
+  val count : 'b t -> int
+  val add : 'b t -> key -> 'b -> unit
+  val mem : 'b t -> key -> bool
+  val find : 'b t -> key -> key
+  val get : 'b t -> key -> 'b
+  val set : 'b t -> key -> 'b -> unit
+  val try_union : ?merge:('b -> 'b -> 'b) -> 'b t -> key -> key -> bool
+  val union : ?merge:('b -> 'b -> 'b) -> 'b t -> key -> key -> unit
+  val same : 'b t -> key -> key -> bool
+  val size : 'b t -> key -> int
+  val classes : 'b t -> ('b * key list) list
+
+end
+
+module Make(H: Hashtbl.HashedType) = struct
+
+  module Tbl = Hashtbl.Make (H)
+
+  type key = H.t
+  type 'b t = {
+    ids : int Tbl.t
+  }
+
+  let create ?(size=16) () = failwith "not implemented"
+  let length uf = failwith "not implemented"
+  let count uf = failwith "not implemented"
+  let add uf x d = failwith "not implemented"
+  let mem uf x = failwith "not implemented"
+  let find uf x = failwith "not implemented"
+  let get uf x = failwith "not implemented"
+  let set uf x d = failwith "not implemented"
+  let try_union ?(merge = fun d1 d2 -> d1) uf x1 x2 = failwith "not implemented"
+  let union ?(merge = fun d1 d2 -> d1) uf x1 x2 = failwith "not implemented"
+  let same uf x1 x2 = failwith "not implemented"
+  let size uf x = failwith "not implemented"
+  let classes uf = failwith "not implemented"
+
+end

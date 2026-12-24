@@ -29,3 +29,29 @@ val size : t -> int -> int
 
 val count : t -> int
 (** Current number of disjoint sets.*)
+
+
+
+module type S = sig
+
+  type key
+  type 'b t
+
+  val create : ?size:int -> unit -> 'b t
+  val length : 'b t -> int
+  val count : 'b t -> int
+  val add : 'b t -> key -> 'b -> unit
+  val mem : 'b t -> key -> bool
+  val find : 'b t -> key -> key
+  val get : 'b t -> key -> 'b
+  val set : 'b t -> key -> 'b -> unit
+  val try_union : ?merge:('b -> 'b -> 'b) -> 'b t -> key -> key -> bool
+  val union : ?merge:('b -> 'b -> 'b) -> 'b t -> key -> key -> unit
+  val same : 'b t -> key -> key -> bool
+  val size : 'b t -> key -> int
+  val classes : 'b t -> ('b * key list) list
+
+end
+
+module Make:
+  functor (H: Hashtbl.HashedType) -> S with type key = H.t
